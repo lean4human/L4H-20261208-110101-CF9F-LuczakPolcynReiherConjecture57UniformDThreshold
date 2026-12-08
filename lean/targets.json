@@ -24,6 +24,30 @@
           "value": "若存在统一阈值 $\\ell$，则对包括无限图在内的极大无三角图，只需检验长度至多为 $3\\ell$ 的顶点序列，就能推出全部共同邻点性质。"
         }
       },
+      "review": {
+        "boundary_cases": "An empty graph satisfies all levels vacuously. Dℓ is monotone in the tested range, so the existence of a threshold is independent of the convention about zero.",
+        "correspondence": {
+          "conclusion": "There exists a positive integer ℓ, uniform over the ambient graphs, such that each such graph has Dk for every positive k.",
+          "correspondence": "The Lean outer existential gives one ℓ. The graph and k quantifiers are inside its scope. The finite filter takes one entry per position and y is chosen after the sequence.",
+          "definitions": "Definition 1.1 on p. 3 gives the positional count for each 1 ≤ m ≤ k. Edge-maximality is taken on the same vertex set.",
+          "hypotheses": "An arbitrary simple undirected graph is maximal triangle-free and has Dℓ.",
+          "reviewer": "site-review-YjswwGA7mSou-ePA2XI6_kwGawFOSRwsBNBWsxdmhS8",
+          "scope": "Finite and infinite carriers are included. For a fixed threshold, any counterexample admits a countable induced subgraph containing a failing sequence and closed under witnessing the lower-level tests and common neighbors for nonedges.",
+          "source_statement": "Conjecture 5.7 in Strong Brandt–Thomassé Theorems, arXiv:2406.10745v1, §5.2, printed and PDF p. 39."
+        },
+        "dependencies": "The mathematical sources are Definition 1.1, Conjecture 5.7 and the surrounding §5.2. The target imports Mathlib.Combinatorics.SimpleGraph.Clique.",
+        "domains": "Simple graphs have arbitrary carriers V : Type u, with a universe-polymorphic target. Natural indices encode positive sequence levels by explicit inequalities.",
+        "evidence": {
+          "audit_sha256": "30b332fe691d491c9b64c75c66337ef3fe742fc9441df3c35da672ed9a5031c2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5c55fb695702e888409ade4ac35fb1fdc5bd7b03af4b7191af4a8ea4e69b5bac"
+        },
+        "nonvacuity": "K2 satisfies every level. Theorem 5.8 exhibits a maximal triangle-free graph satisfying D3 and failing D4.",
+        "preparer": "site-publication-7a71580f8ea5c04a86f342993eed7bfd4b33f63f",
+        "reviewer": "site-review-YjswwGA7mSou-ePA2XI6_kwGawFOSRwsBNBWsxdmhS8",
+        "source_sha256": "a936d0633d6654b98d8983e1fc8a56e8012112dd9c4a47ff315613ed24c3285a",
+        "target_digest": "3578fb456b587aad75edce20470feaf5b9d084bf5c6067eef84c1de6682ddccf"
+      },
       "source": {
         "authors": [
           "Tomasz Łuczak",
@@ -36,7 +60,7 @@
         "revision": "7a71580f8ea5c04a86f342993eed7bfd4b33f63f",
         "sha256": "a936d0633d6654b98d8983e1fc8a56e8012112dd9c4a47ff315613ed24c3285a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3578fb456b587aad75edce20470feaf5b9d084bf5c6067eef84c1de6682ddccf"
     }
   }
