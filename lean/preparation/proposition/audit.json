@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "m = 1 tests length three and m = k is included.",
+      "clause": "sequence-index-range",
+      "conclusion": "Every sequence in that range is subject to the common-neighbor requirement.",
+      "definitions": "Fin (3*m) is the index set and x assigns one vertex to each index.",
+      "dependencies": "Definition 1.1, §1.2, p. 3, and the finite index type in Lean.",
+      "hypotheses": "Positive m and m ≤ k are the precise index range in Definition 1.1.",
+      "nonvacuity": "On an inhabited carrier all constant sequences are among the tests.",
+      "quantifiers": "For each m from 1 to k, the hypothesis ranges over every sequence of exactly 3m vertices.",
+      "scope_and_credit": "Łuczak, Polcyn and Reiher define this property for finite and infinite graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the same neighbor occupies several positions, each of those positions passes the filter.",
+      "clause": "neighbor-position-count",
+      "conclusion": "A vertex y sees at least m+1 positions in the sequence.",
+      "definitions": "The finite filter counts indices satisfying G.Adj y (x i). Symmetry of SimpleGraph.Adj permits the paper’s order x_i y.",
+      "dependencies": "Definition 1.1, §1.2, p. 3, and Mathlib SimpleGraph and Finset.filter.",
+      "hypotheses": "The sequence can repeat any vertex. Classical decidability permits the filter on arbitrary carrier types.",
+      "nonvacuity": "For m = 1 and a constant sequence at a vertex adjacent to y, the cardinality is three.",
+      "quantifiers": "The choice of y is existential and follows the choices of m and x.",
+      "scope_and_credit": "This is the repeated-position count used in the authors’ definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On an empty carrier each Dk is vacuous because every tested sequence has positive length. A singleton fails D1 on its constant sequence.",
+      "clause": "maximal-triangle-free-domain",
+      "conclusion": "The universal implication applies to edge-maximal triangle-free graphs of all cardinalities in the universe.",
+      "definitions": "SimpleGraph adjacency is symmetric and irreflexive. CliqueFree 3 excludes triangles. The graph order is edge inclusion on the given carrier.",
+      "dependencies": "Conjecture 5.7, §5.2, p. 39, and Mathlib Maximal and SimpleGraph.CliqueFree.",
+      "hypotheses": "Maximal requires G itself to be triangle-free and rules out strict triangle-free extensions on its carrier. Any strict extension includes a missing edge of G, and triangle-freeness is inherited by the single-edge subextension.",
+      "nonvacuity": "The single-edge graph on two vertices is maximal triangle-free and has every Dk by counting sequence entries at the more frequent endpoint.",
+      "quantifiers": "The quantifiers range over all vertex types in universe u and all simple graphs on each such type.",
+      "scope_and_credit": "The final section explicitly discusses infinite graphs, and the same quantifier includes finite graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Allowing zero as a natural threshold gives an equivalent existential because D_(ℓ+1) implies D_ℓ. Theorem 5.8 rules out thresholds through three.",
+      "clause": "uniform-threshold",
+      "conclusion": "A single uniform positive natural threshold suffices to imply the entire hierarchy on the domain.",
+      "definitions": "The same positional property is used at the antecedent index ℓ and the conclusion index k.",
+      "dependencies": "Conjecture 5.7 and the preceding paragraph, p. 39, with Definition 1.1 and Theorem 5.8.",
+      "hypotheses": "Given maximal triangle-freeness and Dℓ, the conclusion ranges over every k ≥ 1.",
+      "nonvacuity": "Theorem 5.8 supplies a graph that satisfies D3 and fails D4. The finite case admits four by the classification and the all-level property of its blow-ups.",
+      "quantifiers": "One ℓ is chosen before V, G and the arbitrary positive output index k.",
+      "scope_and_credit": "The authors derive the conditional witness four from Conjecture 5.6. Conjecture 5.7 leaves the uniform witness existential.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5c55fb695702e888409ade4ac35fb1fdc5bd7b03af4b7191af4a8ea4e69b5bac",
+  "repository": "lean4human/L4H-20261208-110101-CF9F-LuczakPolcynReiherConjecture57UniformDThreshold",
+  "reviewer_operation": "site-review-YjswwGA7mSou-ePA2XI6_kwGawFOSRwsBNBWsxdmhS8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The v1 PDF and HTML agree on the positive-level hierarchy and the order of quantification in Conjecture 5.7. The frozen text and Lean agree on the graph domain, edge maximality, repeats, index bounds and one witness ℓ for all graphs and levels. If a threshold ℓ were allowed to be zero it could be increased by one by monotonicity. Conjecture 5.6 would supply the witness four by containing each test sequence in a finite induced blow-up with every Dk. The finite classification supplies four on finite graphs. Theorem 5.8 gives only a lower bound on the threshold, and Theorem 5.9 requires a uniform strict asymptotic degree bound on a natural-number carrier. The fixed TrureTuring declarations for Conjectures 5.2 and 5.3 and Question 5.4 concern their separate propositions.",
+  "source_digest": "a936d0633d6654b98d8983e1fc8a56e8012112dd9c4a47ff315613ed24c3285a",
+  "target_id": "proposition"
+}

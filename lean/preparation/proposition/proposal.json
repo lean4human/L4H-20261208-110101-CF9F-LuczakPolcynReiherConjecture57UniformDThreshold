@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "if for every integer $m$ with $1\\le m\\le k$ and every sequence $x_1,\\ldots,x_{3m}$ of vertices",
+      "id": "sequence-index-range",
+      "lean_fragment": "∀ m : ℕ, 1 ≤ m → m ≤ k → ∀ x : Fin (3 * m) → V,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Vertices may repeat in the sequence. Each occurrence of a neighbor counts by its position.",
+      "id": "neighbor-position-count",
+      "lean_fragment": "∃ y : V, m + 1 ≤ (Finset.univ.filter fun i => G.Adj y (x i)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Graphs are simple and undirected, with arbitrary vertex sets, finite or infinite. An edge-maximal triangle-free graph is triangle-free and adding any missing edge between two distinct vertices creates a triangle.",
+      "id": "maximal-triangle-free-domain",
+      "lean_fragment": "∀ (V : Type u) (G : SimpleGraph V),\n      Maximal (fun H : SimpleGraph V => H.CliqueFree 3) G →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There exists a positive integer $\\ell$ such that every maximal triangle-free graph $G$ with property $\\mathcal{D}_{\\ell}$ has property $\\mathcal{D}_k$ for every integer $k\\ge 1$.",
+      "id": "uniform-threshold",
+      "lean_fragment": "∃ ℓ : ℕ, 1 ≤ ℓ ∧\n    ∀ (V : Type u) (G : SimpleGraph V),\n      Maximal (fun H : SimpleGraph V => H.CliqueFree 3) G →\n        luczakPolcynReiherHasD G ℓ →\n          ∀ k : ℕ, 1 ≤ k → luczakPolcynReiherHasD G k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7a71580f8ea5c04a86f342993eed7bfd4b33f63f",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for one positive natural threshold shared by all edge-maximal triangle-free graphs, and encodes each level by counting adjacent sequence positions with repetitions.",
+      "credit": "Tomasz Łuczak, Joanna Polcyn and Christian Reiher posed Conjecture 5.7 in Strong Brandt–Thomassé Theorems, arXiv:2406.10745v1, dated 15 June 2024, §5.2, p. 39. Their Definition 1.1 gives the sequence condition and Theorem 5.8 excludes thresholds through three using Henson’s graph.",
+      "motivation": "The finite classification in Theorem 1.2 yields all levels from D4 for finite maximal triangle-free graphs. Conjecture 5.7 asks whether this implication from a bounded set of tests holds uniformly when infinite graphs are admitted.",
+      "statement": "For a positive integer $k$, a graph $G$ has property $\\mathcal{D}_k$ if for every integer $m$ with $1\\le m\\le k$ and every sequence $x_1,\\ldots,x_{3m}$ of vertices, there is a vertex $y\\in V(G)$ such that\n$$\n\\bigl|\\{i\\in\\{1,\\ldots,3m\\}: x_i y\\in E(G)\\}\\bigr|\\ge m+1.\n$$\nVertices may repeat in the sequence. Each occurrence of a neighbor counts by its position.\n\nThere exists a positive integer $\\ell$ such that every maximal triangle-free graph $G$ with property $\\mathcal{D}_{\\ell}$ has property $\\mathcal{D}_k$ for every integer $k\\ge 1$.",
+      "title": "Łuczak–Polcyn–Reiher Conjecture 5.7 on a uniform threshold for the common-neighbor properties"
+    },
+    "zh": {
+      "contribution": "Lean 目标先选择一个适用于所有极大无三角图的正整数阈值，再刻画各层共同邻点性质，按序列位置计入重复顶点。",
+      "credit": "Tomasz Łuczak、Joanna Polcyn 和 Christian Reiher 在 2024 年 6 月 15 日发布的 arXiv:2406.10745v1 第 5.2 节第 39 页提出猜想 5.7。定义 1.1 给出序列条件，定理 5.8 用 Henson 图排除不超过 3 的阈值。",
+      "motivation": "定理 1.2 的有限分类给出有限极大无三角图由 D4 推出各层性质。猜想 5.7 问纳入无限图后，能否统一地由有限层检验推出所有层。",
+      "statement": "对正整数 $k$，若对每个满足 $1\\le m\\le k$ 的整数 $m$ 和每个顶点序列 $x_1,\\ldots,x_{3m}$，图 $G$ 中都存在顶点 $y\\in V(G)$ 使得\n$$\n\\bigl|\\{i\\in\\{1,\\ldots,3m\\}: x_i y\\in E(G)\\}\\bigr|\\ge m+1.\n$$\n则称 $G$ 具有性质 $\\mathcal{D}_k$。序列中的顶点可以重复，邻点的每次出现都按其位置计数。\n\n存在正整数 $\\ell$，使得每个具有性质 $\\mathcal{D}_{\\ell}$ 的极大无三角图 $G$ 对所有整数 $k\\ge 1$ 都具有性质 $\\mathcal{D}_k$。",
+      "title": "Łuczak–Polcyn–Reiher 猜想 5.7：共同邻点性质的统一阈值"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-110101-CF9F-LuczakPolcynReiherConjecture57UniformDThreshold",
+  "review_scope": {
+    "boundary_cases": "An empty graph satisfies all levels vacuously. Dℓ is monotone in the tested range, so the existence of a threshold is independent of the convention about zero.",
+    "correspondence": {
+      "conclusion": "There exists a positive integer ℓ, uniform over the ambient graphs, such that each such graph has Dk for every positive k.",
+      "correspondence": "The Lean outer existential gives one ℓ. The graph and k quantifiers are inside its scope. The finite filter takes one entry per position and y is chosen after the sequence.",
+      "definitions": "Definition 1.1 on p. 3 gives the positional count for each 1 ≤ m ≤ k. Edge-maximality is taken on the same vertex set.",
+      "hypotheses": "An arbitrary simple undirected graph is maximal triangle-free and has Dℓ.",
+      "reviewer": "site-review-YjswwGA7mSou-ePA2XI6_kwGawFOSRwsBNBWsxdmhS8",
+      "scope": "Finite and infinite carriers are included. For a fixed threshold, any counterexample admits a countable induced subgraph containing a failing sequence and closed under witnessing the lower-level tests and common neighbors for nonedges.",
+      "source_statement": "Conjecture 5.7 in Strong Brandt–Thomassé Theorems, arXiv:2406.10745v1, §5.2, printed and PDF p. 39."
+    },
+    "dependencies": "The mathematical sources are Definition 1.1, Conjecture 5.7 and the surrounding §5.2. The target imports Mathlib.Combinatorics.SimpleGraph.Clique.",
+    "domains": "Simple graphs have arbitrary carriers V : Type u, with a universe-polymorphic target. Natural indices encode positive sequence levels by explicit inequalities.",
+    "nonvacuity": "K2 satisfies every level. Theorem 5.8 exhibits a maximal triangle-free graph satisfying D3 and failing D4.",
+    "preparer": "site-publication-7a71580f8ea5c04a86f342993eed7bfd4b33f63f",
+    "reviewer": "site-review-YjswwGA7mSou-ePA2XI6_kwGawFOSRwsBNBWsxdmhS8",
+    "source_sha256": "a936d0633d6654b98d8983e1fc8a56e8012112dd9c4a47ff315613ed24c3285a",
+    "target_digest": "3578fb456b587aad75edce20470feaf5b9d084bf5c6067eef84c1de6682ddccf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tomasz Łuczak",
+      "Joanna Polcyn",
+      "Christian Reiher"
+    ],
+    "locator": "arXiv:2406.10745v1, §5.2 (Infinite graphs), Conjecture 5.7, p. 39 (printed and PDF). Definition 1.1, §1.2, p. 3.",
+    "path": "README.md",
+    "prior_credit": "Łuczak, Polcyn, and Reiher posed Conjecture 5.7 in the cited preprint. They explain that Conjecture 5.6 would give the witness ℓ = 4. Their Theorem 5.8 supplies Henson’s maximal triangle-free graph with property D₃ and without property D₄, ruling out witnesses ℓ ≤ 3.",
+    "revision": "7a71580f8ea5c04a86f342993eed7bfd4b33f63f",
+    "sha256": "a936d0633d6654b98d8983e1fc8a56e8012112dd9c4a47ff315613ed24c3285a"
+  },
+  "source_digest": "a936d0633d6654b98d8983e1fc8a56e8012112dd9c4a47ff315613ed24c3285a",
+  "sources": {
+    "README.md": {
+      "sha256": "a936d0633d6654b98d8983e1fc8a56e8012112dd9c4a47ff315613ed24c3285a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Clique\n\nuniverse u\n\n/-- Definition 1.1 of Łuczak, Polcyn and Reiher. Count positions in the sequence,\nso repeated occurrences of a neighbor each contribute to the count. -/\ndef luczakPolcynReiherHasD {V : Type u} (G : SimpleGraph V) (k : ℕ) : Prop :=\n  letI : DecidableRel G.Adj := Classical.decRel G.Adj\n  ∀ m : ℕ, 1 ≤ m → m ≤ k → ∀ x : Fin (3 * m) → V,\n    ∃ y : V, m + 1 ≤ (Finset.univ.filter fun i => G.Adj y (x i)).card\n\n/-- Conjecture 5.7 of Strong Brandt–Thomassé Theorems. -/\ndef wishpool_target_prop : Prop :=\n  ∃ ℓ : ℕ, 1 ≤ ℓ ∧\n    ∀ (V : Type u) (G : SimpleGraph V),\n      Maximal (fun H : SimpleGraph V => H.CliqueFree 3) G →\n        luczakPolcynReiherHasD G ℓ →\n          ∀ k : ℕ, 1 ≤ k → luczakPolcynReiherHasD G k\n",
+    "state": "preparing",
+    "target_digest": "3578fb456b587aad75edce20470feaf5b9d084bf5c6067eef84c1de6682ddccf"
+  },
+  "target_id": "proposition"
+}
