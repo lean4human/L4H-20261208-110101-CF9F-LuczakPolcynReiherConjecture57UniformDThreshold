@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-110101-CF9F-LuczakPolcynReiherConjecture57UniformDThreshold",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $k$, a graph $G$ has property $\\mathcal{D}_k$ if for every integer $m$ with $1\\le m\\le k$ and every sequence $x_1,\\ldots,x_{3m}$ of vertices, there is a vertex $y\\in V(G)$ such that\n$$\n\\bigl|\\{i\\in\\{1,\\ldots,3m\\}: x_i y\\in E(G)\\}\\bigr|\\ge m+1.\n$$\nVertices may repeat in the sequence. Each occurrence of a neighbor counts by its position.\n\nThere exists a positive integer $\\ell$ such that every maximal triangle-free graph $G$ with property $\\mathcal{D}_{\\ell}$ has property $\\mathcal{D}_k$ for every integer $k\\ge 1$.",
+          "title": "Łuczak–Polcyn–Reiher Conjecture 5.7 on a uniform threshold for the common-neighbor properties",
+          "value": "A uniform threshold $\\ell$ would let one deduce the full common-neighbor hierarchy for maximal triangle-free graphs, including infinite ones, by checking sequences of length at most $3\\ell$."
+        },
+        "zh": {
+          "statement": "对正整数 $k$，若对每个满足 $1\\le m\\le k$ 的整数 $m$ 和每个顶点序列 $x_1,\\ldots,x_{3m}$，图 $G$ 中都存在顶点 $y\\in V(G)$ 使得\n$$\n\\bigl|\\{i\\in\\{1,\\ldots,3m\\}: x_i y\\in E(G)\\}\\bigr|\\ge m+1.\n$$\n则称 $G$ 具有性质 $\\mathcal{D}_k$。序列中的顶点可以重复，邻点的每次出现都按其位置计数。\n\n存在正整数 $\\ell$，使得每个具有性质 $\\mathcal{D}_{\\ell}$ 的极大无三角图 $G$ 对所有整数 $k\\ge 1$ 都具有性质 $\\mathcal{D}_k$。",
+          "title": "Łuczak–Polcyn–Reiher 猜想 5.7：共同邻点性质的统一阈值",
+          "value": "若存在统一阈值 $\\ell$，则对包括无限图在内的极大无三角图，只需检验长度至多为 $3\\ell$ 的顶点序列，就能推出全部共同邻点性质。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Tomasz Łuczak",
+          "Joanna Polcyn",
+          "Christian Reiher"
+        ],
+        "locator": "arXiv:2406.10745v1, §5.2 (Infinite graphs), Conjecture 5.7, p. 39 (printed and PDF). Definition 1.1, §1.2, p. 3.",
+        "path": "README.md",
+        "prior_credit": "Łuczak, Polcyn, and Reiher posed Conjecture 5.7 in the cited preprint. They explain that Conjecture 5.6 would give the witness ℓ = 4. Their Theorem 5.8 supplies Henson’s maximal triangle-free graph with property D₃ and without property D₄, ruling out witnesses ℓ ≤ 3.",
+        "revision": "7a71580f8ea5c04a86f342993eed7bfd4b33f63f",
+        "sha256": "a936d0633d6654b98d8983e1fc8a56e8012112dd9c4a47ff315613ed24c3285a"
+      },
+      "state": "preparing",
+      "target_digest": "3578fb456b587aad75edce20470feaf5b9d084bf5c6067eef84c1de6682ddccf"
+    }
+  }
 }
